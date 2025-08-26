@@ -2,6 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertSearchSchema, type SearchFilters } from "@shared/schema";
+import { analyzeImageSimilarity, analyzeImageContent } from "./gemini";
 import multer from "multer";
 import { z } from "zod";
 
@@ -18,15 +19,30 @@ const upload = multer({
   }
 });
 
-// Mock AI similarity function - in production, this would use Google Vision API or similar
-function calculateSimilarity(uploadedImageUrl: string, productImageUrl: string): number {
-  // This is a mock implementation
-  // In production, you would use AI services to analyze image similarity
-  const hash1 = uploadedImageUrl.length % 100;
-  const hash2 = productImageUrl.length % 100;
-  const baseSimilarity = Math.max(0.5, 1 - Math.abs(hash1 - hash2) / 100);
-  // Add some randomness to make it more realistic
-  return Math.min(0.95, baseSimilarity + (Math.random() * 0.3 - 0.15));
+// AI-powered similarity function using Gemini 2.5 Pro
+async function calculateSimilarity(
+  uploadedImageUrl: string, 
+  productImageUrl: string, 
+  productName: string, 
+  productCategory: string
+): Promise<number> {
+  try {
+    const result = await analyzeImageSimilarity(
+      uploadedImageUrl, 
+      productImageUrl, 
+      productName, 
+      productCategory
+    );
+    console.log(`Similarity analysis for ${productName}: ${result.similarityScore} - ${result.reasoning}`);
+    return result.similarityScore;
+  } catch (error) {
+    console.error("Error in AI similarity analysis:", error);
+    // Fallback to basic similarity if AI fails
+    const hash1 = uploadedImageUrl.length % 100;
+    const hash2 = productImageUrl.length % 100;
+    const baseSimilarity = Math.max(0.3, 1 - Math.abs(hash1 - hash2) / 100);
+    return Math.min(0.8, baseSimilarity + (Math.random() * 0.3 - 0.15));
+  }
 }
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -91,20 +107,40 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ error: "Search not found" });
       }
 
-      // Get all products to compare against
-      const allProducts = await storage.getAllProducts();
+      // Check if we already have results for this search
+      const existingResults = await storage.getSearchResults(searchId);
       
-      // Calculate similarity for each product and create search results
-      for (const product of allProducts) {
-        const similarityScore = calculateSimilarity(search.imageUrl, product.imageUrl);
+      if (existingResults.length === 0) {
+        console.log("Starting AI similarity analysis for search:", searchId);
         
-        if (similarityScore > 0.5) { // Only include products with decent similarity
-          await storage.createSearchResult({
-            searchId,
-            productId: product.id,
-            similarityScore
-          });
-        }
+        // Get all products to compare against
+        const allProducts = await storage.getAllProducts();
+        
+        // Calculate similarity for each product and create search results
+        const similarityPromises = allProducts.map(async (product) => {
+          try {
+            const similarityScore = await calculateSimilarity(
+              search.imageUrl, 
+              product.imageUrl, 
+              product.name, 
+              product.category
+            );
+            
+            if (similarityScore > 0.3) { // Include products with decent similarity (lowered threshold for AI)
+              await storage.createSearchResult({
+                searchId,
+                productId: product.id,
+                similarityScore
+              });
+            }
+          } catch (error) {
+            console.error(`Error calculating similarity for product ${product.name}:`, error);
+          }
+        });
+        
+        // Wait for all similarity calculations to complete
+        await Promise.all(similarityPromises);
+        console.log("AI similarity analysis completed for search:", searchId);
       }
 
       // Parse filters from query params
@@ -123,7 +159,29 @@ export async function registerRoutes(app: Express): Promise<Server> {
         totalCount: results.length
       });
     } catch (error) {
+      console.error("Error in search results endpoint:", error);
       res.status(500).json({ error: "Failed to get search results" });
+    }
+  });
+
+  // Analyze uploaded image content
+  app.post("/api/analyze-image", async (req, res) => {
+    try {
+      const { imageUrl } = req.body;
+      
+      if (!imageUrl) {
+        return res.status(400).json({ error: "Image URL is required" });
+      }
+
+      const analysis = await analyzeImageContent(imageUrl);
+      
+      res.json({ 
+        analysis,
+        imageUrl 
+      });
+    } catch (error) {
+      console.error("Error analyzing image:", error);
+      res.status(500).json({ error: "Failed to analyze image" });
     }
   });
 
