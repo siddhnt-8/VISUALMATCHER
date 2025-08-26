@@ -106,85 +106,109 @@ export function UploadSection({ onSearchStart, onSearchComplete, onSearchError }
 
   return (
     <section className="mb-8">
-      <Card className="shadow-sm">
+      <Card className="glass-effect border-border/50 hover-lift">
         <CardContent className="p-6 lg:p-8">
-          <h2 className="text-2xl font-semibold text-gray-900 mb-2">Find Similar Products</h2>
-          <p className="text-gray-600 mb-6">Upload an image or paste a URL to find visually similar products in our database</p>
+          <div className="text-center mb-6">
+            <h2 className="text-3xl font-bold bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent mb-3">
+              Find Similar Products
+            </h2>
+            <p className="text-muted-foreground text-lg">Upload an image or paste a URL to find visually similar products in our database</p>
+          </div>
           
           {/* Upload Methods Tabs */}
-          <div className="flex border-b border-gray-200 mb-6">
+          <div className="flex border-b border-border mb-6">
             <button
               onClick={() => setActiveTab('file')}
-              className={`px-4 py-2 border-b-2 font-medium transition-colors ${
+              className={`px-6 py-3 border-b-2 font-medium transition-all duration-300 relative group ${
                 activeTab === 'file'
-                  ? 'border-primary text-primary'
-                  : 'border-transparent text-gray-500 hover:text-gray-700'
+                  ? 'border-primary text-primary glow-primary'
+                  : 'border-transparent text-muted-foreground hover:text-primary hover:border-primary/50'
               }`}
               data-testid="tab-file-upload"
             >
               <Upload className="w-4 h-4 mr-2 inline" />
               Upload File
+              {activeTab === 'file' && (
+                <div className="absolute bottom-0 left-0 w-full h-0.5 gradient-primary animate-scale-in"></div>
+              )}
             </button>
             <button
               onClick={() => setActiveTab('url')}
-              className={`px-4 py-2 border-b-2 font-medium transition-colors ml-6 ${
+              className={`px-6 py-3 border-b-2 font-medium transition-all duration-300 relative group ml-6 ${
                 activeTab === 'url'
-                  ? 'border-primary text-primary'
-                  : 'border-transparent text-gray-500 hover:text-gray-700'
+                  ? 'border-secondary text-secondary glow-secondary'
+                  : 'border-transparent text-muted-foreground hover:text-secondary hover:border-secondary/50'
               }`}
               data-testid="tab-url-input"
             >
               <LinkIcon className="w-4 h-4 mr-2 inline" />
               Image URL
+              {activeTab === 'url' && (
+                <div className="absolute bottom-0 left-0 w-full h-0.5 gradient-secondary animate-scale-in"></div>
+              )}
             </button>
           </div>
 
           {/* File Upload Area */}
           {activeTab === 'file' && (
-            <div
-              className={`border-2 border-dashed rounded-lg p-8 text-center cursor-pointer transition-colors ${
-                dragOver
-                  ? 'border-primary bg-primary/5'
-                  : 'border-gray-300 hover:border-primary'
-              }`}
-              onDrop={handleDrop}
-              onDragOver={handleDragOver}
-              onDragLeave={handleDragLeave}
-              onClick={() => fileInputRef.current?.click()}
-              data-testid="file-upload-area"
-            >
-              <CloudUpload className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-              <h3 className="text-lg font-medium text-gray-900 mb-2">Drop your image here</h3>
-              <p className="text-gray-500 mb-4">or click to browse files</p>
-              <Button variant="default" data-testid="button-choose-file">
-                Choose File
-              </Button>
-              <p className="text-sm text-gray-400 mt-2">Supports: JPG, PNG, WebP (max 10MB)</p>
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="image/*"
-                onChange={handleFileSelect}
-                className="hidden"
-                data-testid="input-file"
-              />
+            <div className="animate-fade-in">
+              <div
+                className={`border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-all duration-300 ${
+                  dragOver
+                    ? 'border-primary bg-primary/10 glow-primary scale-105'
+                    : 'border-border hover:border-primary hover:bg-primary/5 hover:scale-102'
+                }`}
+                onDrop={handleDrop}
+                onDragOver={handleDragOver}
+                onDragLeave={handleDragLeave}
+                onClick={() => fileInputRef.current?.click()}
+                data-testid="file-upload-area"
+              >
+                <div className="animate-pulse-glow">
+                  <CloudUpload className="w-16 h-16 text-primary mx-auto mb-4" />
+                </div>
+                <h3 className="text-xl font-semibold text-foreground mb-2">Drop your image here</h3>
+                <p className="text-muted-foreground mb-6">or click to browse files</p>
+                <Button 
+                  variant="default" 
+                  className="gradient-primary hover:glow-primary transition-all duration-300 hover:scale-105"
+                  data-testid="button-choose-file"
+                >
+                  Choose File
+                </Button>
+                <p className="text-sm text-muted-foreground mt-4">Supports: JPG, PNG, WebP (max 10MB)</p>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/*"
+                  onChange={handleFileSelect}
+                  className="hidden"
+                  data-testid="input-file"
+                />
+              </div>
             </div>
           )}
 
           {/* URL Input */}
           {activeTab === 'url' && (
-            <div className="flex gap-4">
-              <Input
-                type="url"
-                placeholder="https://example.com/image.jpg"
-                value={imageUrl}
-                onChange={(e) => setImageUrl(e.target.value)}
-                className="flex-1"
-                data-testid="input-image-url"
-              />
-              <Button onClick={handleUrlSearch} data-testid="button-search-url">
-                Search
-              </Button>
+            <div className="animate-fade-in">
+              <div className="flex gap-4">
+                <Input
+                  type="url"
+                  placeholder="https://example.com/image.jpg"
+                  value={imageUrl}
+                  onChange={(e) => setImageUrl(e.target.value)}
+                  className="flex-1 bg-muted/50 border-border focus:border-secondary focus:glow-secondary transition-all duration-300"
+                  data-testid="input-image-url"
+                />
+                <Button 
+                  onClick={handleUrlSearch} 
+                  className="gradient-secondary hover:glow-secondary transition-all duration-300 hover:scale-105"
+                  data-testid="button-search-url"
+                >
+                  Search
+                </Button>
+              </div>
             </div>
           )}
         </CardContent>

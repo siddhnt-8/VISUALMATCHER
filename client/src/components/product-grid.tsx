@@ -109,14 +109,14 @@ export function ProductGrid({ searchId, filters }: ProductGridProps) {
       {/* Results Header */}
       <div className="flex justify-between items-center mb-6">
         <div>
-          <h3 className="text-xl font-semibold text-gray-900">Similar Products</h3>
-          <p className="text-gray-600 text-sm mt-1">
-            <span data-testid="results-count">{sortedResults.length}</span> products found
+          <h3 className="text-2xl font-bold bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">Similar Products</h3>
+          <p className="text-muted-foreground text-sm mt-1">
+            <span data-testid="results-count" className="text-accent font-semibold">{sortedResults.length}</span> products found
           </p>
         </div>
         <div className="flex items-center gap-4">
           <Select value={sortBy} onValueChange={setSortBy}>
-            <SelectTrigger className="w-40" data-testid="select-sort">
+            <SelectTrigger className="w-40 bg-muted/50 border-border" data-testid="select-sort">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -126,12 +126,12 @@ export function ProductGrid({ searchId, filters }: ProductGridProps) {
               <SelectItem value="rating">Highest Rated</SelectItem>
             </SelectContent>
           </Select>
-          <div className="flex border border-gray-300 rounded-lg">
+          <div className="flex border border-border rounded-lg overflow-hidden">
             <Button
               variant={viewMode === 'grid' ? 'default' : 'ghost'}
               size="sm"
               onClick={() => setViewMode('grid')}
-              className="rounded-r-none"
+              className={`rounded-r-none transition-all duration-300 ${viewMode === 'grid' ? 'gradient-primary glow-primary' : 'hover:bg-muted'}`}
               data-testid="button-grid-view"
             >
               <Grid className="w-4 h-4" />
@@ -140,7 +140,7 @@ export function ProductGrid({ searchId, filters }: ProductGridProps) {
               variant={viewMode === 'list' ? 'default' : 'ghost'}
               size="sm"
               onClick={() => setViewMode('list')}
-              className="rounded-l-none"
+              className={`rounded-l-none transition-all duration-300 ${viewMode === 'list' ? 'gradient-secondary glow-secondary' : 'hover:bg-muted'}`}
               data-testid="button-list-view"
             >
               <List className="w-4 h-4" />
@@ -151,8 +151,13 @@ export function ProductGrid({ searchId, filters }: ProductGridProps) {
 
       {/* Products Grid/List */}
       {paginatedResults.length === 0 ? (
-        <div className="text-center py-12">
-          <p className="text-gray-500">No products match your filters. Try adjusting your criteria.</p>
+        <div className="text-center py-12 animate-fade-in">
+          <div className="mb-4">
+            <div className="w-16 h-16 mx-auto rounded-full gradient-primary opacity-20 flex items-center justify-center">
+              <Grid className="w-8 h-8 text-primary" />
+            </div>
+          </div>
+          <p className="text-muted-foreground">No products match your filters. Try adjusting your criteria.</p>
         </div>
       ) : (
         <div className={

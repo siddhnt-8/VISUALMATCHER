@@ -87,26 +87,29 @@ export function FiltersSidebar({ searchId, uploadedImageUrl, filters, onFiltersC
 
   return (
     <aside className="lg:col-span-1">
-      <Card className="shadow-sm sticky top-8">
+      <Card className="glass-effect border-border/50 sticky top-8 hover-lift">
         <CardContent className="p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Filters</h3>
+          <h3 className="text-xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent mb-6">Filters</h3>
           
           {/* Uploaded Image Preview */}
           {uploadedImageUrl && (
-            <div className="mb-6">
-              <h4 className="text-sm font-medium text-gray-700 mb-3">Your Image</h4>
-              <img
-                src={uploadedImageUrl}
-                alt="Uploaded product image"
-                className="w-full h-32 object-cover rounded-lg"
-                data-testid="uploaded-image-preview"
-              />
+            <div className="mb-6 animate-fade-in">
+              <h4 className="text-sm font-medium text-foreground mb-3">Your Image</h4>
+              <div className="relative group">
+                <img
+                  src={uploadedImageUrl}
+                  alt="Uploaded product image"
+                  className="w-full h-32 object-cover rounded-xl border border-border group-hover:scale-105 transition-transform duration-300"
+                  data-testid="uploaded-image-preview"
+                />
+                <div className="absolute inset-0 rounded-xl gradient-primary opacity-0 group-hover:opacity-10 transition-opacity duration-300"></div>
+              </div>
             </div>
           )}
 
           {/* Similarity Score Filter */}
           <div className="mb-6">
-            <h4 className="text-sm font-medium text-gray-700 mb-3">Similarity Score</h4>
+            <h4 className="text-sm font-medium text-foreground mb-3">Similarity Score</h4>
             <div className="space-y-2">
               <div className="flex items-center space-x-2">
                 <Checkbox
@@ -115,10 +118,10 @@ export function FiltersSidebar({ searchId, uploadedImageUrl, filters, onFiltersC
                   onCheckedChange={(checked) => handleSimilarityToggle('high', checked as boolean)}
                   data-testid="filter-similarity-high"
                 />
-                <Label htmlFor="similarity-high" className="flex-1 text-sm text-gray-600">
+                <Label htmlFor="similarity-high" className="flex-1 text-sm text-muted-foreground">
                   High (90%+)
                 </Label>
-                <span className="text-xs text-gray-400" data-testid="count-similarity-high">
+                <span className="text-xs text-muted-foreground" data-testid="count-similarity-high">
                   {similarityCounts.high}
                 </span>
               </div>
@@ -129,10 +132,10 @@ export function FiltersSidebar({ searchId, uploadedImageUrl, filters, onFiltersC
                   onCheckedChange={(checked) => handleSimilarityToggle('medium', checked as boolean)}
                   data-testid="filter-similarity-medium"
                 />
-                <Label htmlFor="similarity-medium" className="flex-1 text-sm text-gray-600">
+                <Label htmlFor="similarity-medium" className="flex-1 text-sm text-muted-foreground">
                   Medium (70-89%)
                 </Label>
-                <span className="text-xs text-gray-400" data-testid="count-similarity-medium">
+                <span className="text-xs text-muted-foreground" data-testid="count-similarity-medium">
                   {similarityCounts.medium}
                 </span>
               </div>
@@ -143,10 +146,10 @@ export function FiltersSidebar({ searchId, uploadedImageUrl, filters, onFiltersC
                   onCheckedChange={(checked) => handleSimilarityToggle('low', checked as boolean)}
                   data-testid="filter-similarity-low"
                 />
-                <Label htmlFor="similarity-low" className="flex-1 text-sm text-gray-600">
+                <Label htmlFor="similarity-low" className="flex-1 text-sm text-muted-foreground">
                   Low (50-69%)
                 </Label>
-                <span className="text-xs text-gray-400" data-testid="count-similarity-low">
+                <span className="text-xs text-muted-foreground" data-testid="count-similarity-low">
                   {similarityCounts.low}
                 </span>
               </div>
@@ -155,7 +158,7 @@ export function FiltersSidebar({ searchId, uploadedImageUrl, filters, onFiltersC
 
           {/* Category Filter */}
           <div className="mb-6">
-            <h4 className="text-sm font-medium text-gray-700 mb-3">Categories</h4>
+            <h4 className="text-sm font-medium text-foreground mb-3">Categories</h4>
             <div className="space-y-2 max-h-40 overflow-y-auto">
               {categories.map((category) => (
                 <div key={category.name} className="flex items-center space-x-2">
@@ -165,10 +168,10 @@ export function FiltersSidebar({ searchId, uploadedImageUrl, filters, onFiltersC
                     onCheckedChange={(checked) => handleCategoryToggle(category.name, checked as boolean)}
                     data-testid={`filter-category-${category.name.toLowerCase().replace(/\s+/g, '-')}`}
                   />
-                  <Label htmlFor={`category-${category.name}`} className="flex-1 text-sm text-gray-600 truncate">
+                  <Label htmlFor={`category-${category.name}`} className="flex-1 text-sm text-muted-foreground truncate">
                     {category.name.split(' > ').pop()}
                   </Label>
-                  <span className="text-xs text-gray-400">{category.count}</span>
+                  <span className="text-xs text-muted-foreground">{category.count}</span>
                 </div>
               ))}
             </div>
@@ -176,23 +179,23 @@ export function FiltersSidebar({ searchId, uploadedImageUrl, filters, onFiltersC
 
           {/* Price Range */}
           <div className="mb-6">
-            <h4 className="text-sm font-medium text-gray-700 mb-3">Price Range</h4>
+            <h4 className="text-sm font-medium text-foreground mb-3">Price Range</h4>
             <div className="flex gap-2">
               <Input
                 type="number"
                 placeholder="Min"
                 value={localFilters.minPrice || ''}
                 onChange={(e) => handleFilterChange('minPrice', e.target.value ? parseFloat(e.target.value) : undefined)}
-                className="w-20 text-sm"
+                className="w-20 text-sm bg-muted/50 border-border"
                 data-testid="input-min-price"
               />
-              <span className="text-gray-400 self-center">-</span>
+              <span className="text-muted-foreground self-center">-</span>
               <Input
                 type="number"
                 placeholder="Max"
                 value={localFilters.maxPrice || ''}
                 onChange={(e) => handleFilterChange('maxPrice', e.target.value ? parseFloat(e.target.value) : undefined)}
-                className="w-20 text-sm"
+                className="w-20 text-sm bg-muted/50 border-border"
                 data-testid="input-max-price"
               />
             </div>
@@ -201,7 +204,7 @@ export function FiltersSidebar({ searchId, uploadedImageUrl, filters, onFiltersC
           <Button
             variant="outline"
             onClick={clearAllFilters}
-            className="w-full text-sm"
+            className="w-full text-sm gradient-accent hover:glow-accent transition-all duration-300 hover:scale-105 border-border"
             data-testid="button-clear-filters"
           >
             Clear All Filters
