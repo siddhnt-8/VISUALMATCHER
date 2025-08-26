@@ -171,7 +171,7 @@ export function UploadSection({ onSearchStart, onSearchComplete, onSearchError }
                 <p className="text-muted-foreground mb-6">or click to browse files</p>
                 <Button 
                   variant="default" 
-                  className="gradient-primary hover:glow-primary transition-all duration-300 hover:scale-105"
+                  className="gradient-primary hover:glow-primary transition-all duration-300 hover:scale-105 text-white font-semibold"
                   data-testid="button-choose-file"
                 >
                   Choose File
@@ -198,12 +198,12 @@ export function UploadSection({ onSearchStart, onSearchComplete, onSearchError }
                   placeholder="https://example.com/image.jpg"
                   value={imageUrl}
                   onChange={(e) => setImageUrl(e.target.value)}
-                  className="flex-1 bg-muted/50 border-border focus:border-secondary focus:glow-secondary transition-all duration-300"
+                  className="flex-1 bg-muted/50 border-border focus:border-secondary focus:glow-secondary transition-all duration-300 text-foreground placeholder:text-muted-foreground"
                   data-testid="input-image-url"
                 />
                 <Button 
                   onClick={handleUrlSearch} 
-                  className="gradient-secondary hover:glow-secondary transition-all duration-300 hover:scale-105"
+                  className="gradient-secondary hover:glow-secondary transition-all duration-300 hover:scale-105 text-white font-semibold"
                   data-testid="button-search-url"
                 >
                   Search

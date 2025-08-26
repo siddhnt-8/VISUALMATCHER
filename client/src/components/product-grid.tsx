@@ -42,7 +42,7 @@ export function ProductGrid({ searchId, filters }: ProductGridProps) {
 
   if (isLoading) {
     return (
-      <div className="lg:col-span-3">
+      <div className="lg:col-span-4">
         <div className="space-y-6">
           <div className="flex justify-between items-center">
             <div>
@@ -55,7 +55,7 @@ export function ProductGrid({ searchId, filters }: ProductGridProps) {
             </div>
           </div>
           
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-8">
             {Array.from({ length: 6 }).map((_, i) => (
               <div key={i} className="bg-white rounded-xl shadow-sm p-4">
                 <Skeleton className="w-full h-48 mb-4" />
@@ -72,7 +72,7 @@ export function ProductGrid({ searchId, filters }: ProductGridProps) {
 
   if (error) {
     return (
-      <div className="lg:col-span-3">
+      <div className="lg:col-span-4">
         <div className="text-center py-12">
           <p className="text-gray-500">Failed to load search results. Please try again.</p>
         </div>
@@ -105,7 +105,7 @@ export function ProductGrid({ searchId, filters }: ProductGridProps) {
   const paginatedResults = sortedResults.slice(startIndex, startIndex + itemsPerPage);
 
   return (
-    <div className="lg:col-span-3">
+    <div className="lg:col-span-4">
       {/* Results Header */}
       <div className="flex justify-between items-center mb-6">
         <div>
@@ -116,7 +116,7 @@ export function ProductGrid({ searchId, filters }: ProductGridProps) {
         </div>
         <div className="flex items-center gap-4">
           <Select value={sortBy} onValueChange={setSortBy}>
-            <SelectTrigger className="w-40 bg-muted/50 border-border" data-testid="select-sort">
+            <SelectTrigger className="w-40 bg-muted/50 border-border text-foreground" data-testid="select-sort">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -131,7 +131,7 @@ export function ProductGrid({ searchId, filters }: ProductGridProps) {
               variant={viewMode === 'grid' ? 'default' : 'ghost'}
               size="sm"
               onClick={() => setViewMode('grid')}
-              className={`rounded-r-none transition-all duration-300 ${viewMode === 'grid' ? 'gradient-primary glow-primary' : 'hover:bg-muted'}`}
+              className={`rounded-r-none transition-all duration-300 ${viewMode === 'grid' ? 'gradient-primary glow-primary text-white' : 'hover:bg-muted text-foreground'}`}
               data-testid="button-grid-view"
             >
               <Grid className="w-4 h-4" />
@@ -140,7 +140,7 @@ export function ProductGrid({ searchId, filters }: ProductGridProps) {
               variant={viewMode === 'list' ? 'default' : 'ghost'}
               size="sm"
               onClick={() => setViewMode('list')}
-              className={`rounded-l-none transition-all duration-300 ${viewMode === 'list' ? 'gradient-secondary glow-secondary' : 'hover:bg-muted'}`}
+              className={`rounded-l-none transition-all duration-300 ${viewMode === 'list' ? 'gradient-secondary glow-secondary text-white' : 'hover:bg-muted text-foreground'}`}
               data-testid="button-list-view"
             >
               <List className="w-4 h-4" />
@@ -162,8 +162,8 @@ export function ProductGrid({ searchId, filters }: ProductGridProps) {
       ) : (
         <div className={
           viewMode === 'grid'
-            ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8"
-            : "space-y-4 mb-8"
+            ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-8 mb-8"
+            : "space-y-6 mb-8"
         }>
           {paginatedResults.map((product: ProductWithSimilarity) => (
             <ProductCard

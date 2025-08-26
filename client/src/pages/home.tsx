@@ -77,7 +77,7 @@ export default function Home() {
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Upload Section */}
         <div className="animate-slide-up">
           <UploadSection
@@ -89,8 +89,8 @@ export default function Home() {
 
         {/* Search Results */}
         {searchId && (
-          <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 mt-8 animate-fade-in">
-            <div className="animate-slide-up" style={{ animationDelay: '0.1s' }}>
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 mt-8 animate-fade-in">
+            <div className="lg:col-span-1 animate-slide-up" style={{ animationDelay: '0.1s' }}>
               <FiltersSidebar
                 searchId={searchId}
                 uploadedImageUrl={uploadedImageUrl}
@@ -98,7 +98,7 @@ export default function Home() {
                 onFiltersChange={handleFiltersChange}
               />
             </div>
-            <div className="animate-slide-up" style={{ animationDelay: '0.2s' }}>
+            <div className="lg:col-span-4 animate-slide-up" style={{ animationDelay: '0.2s' }}>
               <ProductGrid searchId={searchId} filters={filters} />
             </div>
           </div>

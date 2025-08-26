@@ -86,7 +86,7 @@ export function FiltersSidebar({ searchId, uploadedImageUrl, filters, onFiltersC
   };
 
   return (
-    <aside className="lg:col-span-1">
+    <aside>
       <Card className="glass-effect border-border/50 sticky top-8 hover-lift">
         <CardContent className="p-6">
           <h3 className="text-xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent mb-6">Filters</h3>
@@ -186,7 +186,7 @@ export function FiltersSidebar({ searchId, uploadedImageUrl, filters, onFiltersC
                 placeholder="Min"
                 value={localFilters.minPrice || ''}
                 onChange={(e) => handleFilterChange('minPrice', e.target.value ? parseFloat(e.target.value) : undefined)}
-                className="w-20 text-sm bg-muted/50 border-border"
+                className="w-20 text-sm bg-muted/50 border-border text-foreground placeholder:text-muted-foreground"
                 data-testid="input-min-price"
               />
               <span className="text-muted-foreground self-center">-</span>
@@ -195,7 +195,7 @@ export function FiltersSidebar({ searchId, uploadedImageUrl, filters, onFiltersC
                 placeholder="Max"
                 value={localFilters.maxPrice || ''}
                 onChange={(e) => handleFilterChange('maxPrice', e.target.value ? parseFloat(e.target.value) : undefined)}
-                className="w-20 text-sm bg-muted/50 border-border"
+                className="w-20 text-sm bg-muted/50 border-border text-foreground placeholder:text-muted-foreground"
                 data-testid="input-max-price"
               />
             </div>
@@ -204,7 +204,7 @@ export function FiltersSidebar({ searchId, uploadedImageUrl, filters, onFiltersC
           <Button
             variant="outline"
             onClick={clearAllFilters}
-            className="w-full text-sm gradient-accent hover:glow-accent transition-all duration-300 hover:scale-105 border-border"
+            className="w-full text-sm gradient-accent hover:glow-accent transition-all duration-300 hover:scale-105 border-border text-white font-semibold"
             data-testid="button-clear-filters"
           >
             Clear All Filters
