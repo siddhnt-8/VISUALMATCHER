@@ -116,30 +116,41 @@ export async function registerRoutes(app: Express): Promise<Server> {
         // Get all products to compare against
         const allProducts = await storage.getAllProducts();
         
-        // Calculate similarity for each product and create search results
-        const similarityPromises = allProducts.map(async (product) => {
-          try {
-            const similarityScore = await calculateSimilarity(
-              search.imageUrl, 
-              product.imageUrl, 
-              product.name, 
-              product.category
-            );
-            
-            if (similarityScore > 0.3) { // Include products with decent similarity (lowered threshold for AI)
-              await storage.createSearchResult({
-                searchId,
-                productId: product.id,
-                similarityScore
-              });
-            }
-          } catch (error) {
-            console.error(`Error calculating similarity for product ${product.name}:`, error);
-          }
-        });
+        // Calculate similarity for each product in batches to avoid rate limits
+        const batchSize = 5; // Process 5 products at a time
+        const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
         
-        // Wait for all similarity calculations to complete
-        await Promise.all(similarityPromises);
+        for (let i = 0; i < allProducts.length; i += batchSize) {
+          const batch = allProducts.slice(i, i + batchSize);
+          
+          const batchPromises = batch.map(async (product) => {
+            try {
+              const similarityScore = await calculateSimilarity(
+                search.imageUrl, 
+                product.imageUrl, 
+                product.name, 
+                product.category
+              );
+              
+              if (similarityScore > 0.3) { // Include products with decent similarity (lowered threshold for AI)
+                await storage.createSearchResult({
+                  searchId,
+                  productId: product.id,
+                  similarityScore
+                });
+              }
+            } catch (error) {
+              console.error(`Error calculating similarity for product ${product.name}:`, error);
+            }
+          });
+          
+          await Promise.all(batchPromises);
+          
+          // Add delay between batches to respect rate limits
+          if (i + batchSize < allProducts.length) {
+            await delay(1000); // 1 second delay between batches
+          }
+        }
         console.log("AI similarity analysis completed for search:", searchId);
       }
 

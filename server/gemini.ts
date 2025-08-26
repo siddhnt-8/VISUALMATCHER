@@ -21,6 +21,9 @@ export async function analyzeImageSimilarity(
   productCategory: string
 ): Promise<ImageSimilarityResult> {
   try {
+    // Add a small delay to help with rate limiting
+    await new Promise(resolve => setTimeout(resolve, 100));
+    
     // Convert image URLs to base64 if they're data URLs, otherwise fetch them
     const uploadedImageData = await getImageData(uploadedImageUrl);
     const productImageData = await getImageData(productImageUrl);
@@ -50,7 +53,7 @@ Score from 0.0 to 1.0 where:
 - 0.0-0.3: Very different or unrelated objects`;
 
     const response = await ai.models.generateContent({
-      model: "gemini-2.5-pro",
+      model: "gemini-2.5-flash",
       config: {
         responseMimeType: "application/json",
         responseSchema: {
@@ -128,7 +131,7 @@ export async function analyzeImageContent(imageUrl: string): Promise<string> {
     const imageData = await getImageData(imageUrl);
 
     const response = await ai.models.generateContent({
-      model: "gemini-2.5-pro",
+      model: "gemini-2.5-flash",
       contents: [
         {
           parts: [
