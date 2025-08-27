@@ -22,10 +22,10 @@ if (!existsSync('.env')) {
 }
 
 // Check for required environment variables
-if (!process.env.GEMINI_API_KEY) {
-  console.log('⚠️  GEMINI_API_KEY not found in .env file.');
-  console.log('🔑 Get your free API key from: https://aistudio.google.com/app/apikey');
-  console.log('📝 Add it to your .env file as: GEMINI_API_KEY=your_key_here\n');
+if (!process.env.REPLICATE_API_TOKEN) {
+  console.log('⚠️  REPLICATE_API_TOKEN not found in .env file.');
+  console.log('🔑 Get your free API token from: https://replicate.com/account/api-tokens');
+  console.log('📝 Add it to your .env file as: REPLICATE_API_TOKEN=your_token_here\n');
 }
 
 // Build if dist doesn't exist

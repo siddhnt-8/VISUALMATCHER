@@ -16,8 +16,8 @@ try {
   if (!existsSync('.env')) {
     console.log('📝 Creating .env file...');
     execSync('cp .env.example .env', { stdio: 'inherit' });
-    console.log('🔑 Please edit .env and add your GEMINI_API_KEY');
-    console.log('   Get it from: https://aistudio.google.com/app/apikey\n');
+    console.log('🔑 Please edit .env and add your REPLICATE_API_TOKEN');
+    console.log('   Get it from: https://replicate.com/account/api-tokens\n');
   }
 
   // Install dependencies
@@ -34,7 +34,7 @@ try {
 
   console.log('\n✅ Setup completed successfully!');
   console.log('\n🚀 Quick start:');
-  console.log('1. Edit .env and add your GEMINI_API_KEY');
+  console.log('1. Edit .env and add your REPLICATE_API_TOKEN');
   console.log('2. Run: npm start');
   console.log('3. Open: http://localhost:5000\n');
 

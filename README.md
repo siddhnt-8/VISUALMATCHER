@@ -6,7 +6,7 @@ A visual search application that helps users find similar products based on uplo
 
 ### Prerequisites
 - Node.js 18+ installed
-- Gemini API key (free at https://aistudio.google.com/app/apikey)
+- Replicate API token (free at https://replicate.com/account/api-tokens)
 
 ### One-Command Setup
 
@@ -15,9 +15,9 @@ A visual search application that helps users find similar products based on uplo
    ```bash
    node setup.js
    ```
-3. **Add your API key to .env file:**
+3. **Add your API token to .env file:**
    ```
-   GEMINI_API_KEY=your_actual_api_key_here
+   REPLICATE_API_TOKEN=your_actual_api_token_here
    ```
 4. **Start the application:**
    ```bash
@@ -36,7 +36,7 @@ cp .env.example .env
 # Install dependencies
 npm install
 
-# Edit .env and add your GEMINI_API_KEY
+# Edit .env and add your REPLICATE_API_TOKEN
 
 # Start the app
 npm start
@@ -69,7 +69,7 @@ visual-product-matcher/
 ## 🎯 Features
 
 - **Image Upload** - File upload or URL input
-- **AI Similarity** - Powered by Google Gemini AI
+- **AI Similarity** - Powered by Replicate LLaVA vision model
 - **Smart Filtering** - By category, price, similarity score
 - **Responsive Design** - Works on desktop and mobile
 - **Dark Theme** - Modern glass morphism UI
@@ -103,11 +103,11 @@ Ready for deployment on any Node.js hosting platform:
 - AWS, Google Cloud, Azure
 - DigitalOcean, Heroku
 
-## 🔑 API Key Setup
+## 🔑 API Token Setup
 
-1. Go to https://aistudio.google.com/app/apikey
-2. Create a new API key (free tier available)
-3. Add it to your `.env` file
+1. Go to https://replicate.com/account/api-tokens
+2. Create a new API token (free tier available)
+3. Add it to your `.env` file as REPLICATE_API_TOKEN
 4. Restart the application
 
 ## 🆘 Troubleshooting
@@ -123,10 +123,10 @@ rm -rf node_modules package-lock.json
 npm install
 ```
 
-**API key issues:**
-- Verify key is correct in `.env`
-- Check quotas at https://aistudio.google.com/
-- Free tier: 15 requests/minute
+**API token issues:**
+- Verify token is correct in `.env`
+- Check quotas at https://replicate.com/account
+- Free tier: $10 monthly credit
 
 ## 📄 License
 

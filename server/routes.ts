@@ -2,7 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertSearchSchema, type SearchFilters } from "@shared/schema";
-import { analyzeImageSimilarity, analyzeImageContent } from "./gemini";
+import { analyzeImageSimilarity, analyzeImageContent } from "./replicate";
 import multer from "multer";
 import { z } from "zod";
 
@@ -19,7 +19,7 @@ const upload = multer({
   }
 });
 
-// AI-powered similarity function using Gemini 2.5 Pro
+// AI-powered similarity function using Replicate LLaVA
 async function calculateSimilarity(
   uploadedImageUrl: string, 
   productImageUrl: string, 
